@@ -114,6 +114,35 @@ footer .btn{box-shadow:6px 6px 0 var(--cream);border-color:var(--cream)}
 footer .btn:hover{box-shadow:9px 9px 0 var(--cream)}
 .dev{margin:0;color:#cfc5b4}
 
+
+/* unduh */
+.dl{background:var(--ink);color:var(--cream);border-block:var(--line) solid var(--ink)}
+.dl h2{color:var(--cream);margin-bottom:36px}
+.stats{display:flex;flex-wrap:wrap;margin:0 0 40px}
+.stats div{padding:0 30px;border-left:1px solid rgba(243,235,221,.3)}
+.stats div:first-child{padding-left:0;border-left:0}
+.stats b{display:block;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1;font-weight:500}
+.stats span{font-size:.9rem;color:#a79f94}
+.dl .btn{box-shadow:6px 6px 0 var(--cream);border-color:var(--cream)}
+.dl .btn:hover{box-shadow:9px 9px 0 var(--cream)}
+.tbl{margin-top:48px;max-width:760px}
+.tbl div{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:20px;padding:20px 0;border-top:1px solid rgba(243,235,221,.25);font-size:1.1rem}
+.tbl div:last-child{border-bottom:1px solid rgba(243,235,221,.25)}
+.tbl span{color:#a79f94;padding-top:2px}
+.tbl p{margin:0}
+.dl .small{margin:28px 0 0;color:#a79f94;font-size:.95rem}
+/* faq */
+.faq details{border-top:1px solid rgba(20,18,16,.25);padding:22px 0}
+.faq details:last-of-type{border-bottom:1px solid rgba(20,18,16,.25)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-weight:500;font-size:1.3rem;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--burnt);font-size:1.6rem;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:14px 0 0;max-width:46rem;color:#4a443d}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+footer{padding:26px 0}
+@media (max-width:860px){.stats div{padding:0 16px}.tbl div{grid-template-columns:minmax(0,1fr);gap:4px}}
+
 /* reveal: only hidden when JS is running */
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
@@ -143,7 +172,8 @@ footer .btn:hover{box-shadow:9px 9px 0 var(--cream)}
     <a class="brand" href="#"><img src="assets/icon.png" alt="" width="38" height="38">Irreplycs</a>
     <nav class="nav-links" aria-label="Utama">
       <a class="t" href="#fitur">Fitur</a>
-      <a class="t" href="#cara">Cara pasang</a>
+      <a class="t" href="#unduh">Unduh</a>
+      <a class="t" href="#faq">FAQ</a>
       <a class="btn sm" href="downloads/Irreplycs.apk" download>Unduh</a>
     </nav>
   </div>
@@ -182,6 +212,13 @@ footer .btn:hover{box-shadow:9px 9px 0 var(--cream)}
     </div>
   </div>
 
+  <section class="rename" id="nama">
+    <div class="wrap">
+      <p class="big rv">Dulu <span class="old">clysxall</span>.<br>Sekarang <span class="new">Irreplycs</span>.</p>
+      <p class="rv">Aplikasi yang sama, nama baru. Yang lama tinggal dicoret.</p>
+    </div>
+  </section>
+
   <section id="fitur">
     <div class="wrap">
       <h2 class="rv">Isi di <span class="ul">dalamnya</span></h2>
@@ -194,35 +231,42 @@ footer .btn:hover{box-shadow:9px 9px 0 var(--cream)}
     </div>
   </section>
 
-  <section class="rename" id="nama">
+  <section class="dl" id="unduh">
     <div class="wrap">
-      <p class="big rv">Dulu <span class="old">clysxall</span>.<br>Sekarang <span class="new">Irreplycs</span>.</p>
-      <p class="rv">Aplikasi yang sama, nama baru. Yang lama tinggal dicoret.</p>
+      <h2 class="rv">Unduh <span class="ul">Irreplycs</span></h2>
+      <div class="stats rv">
+        <div><b id="st-ver">v4.20.1</b><span>Versi</span></div>
+        <div><b>Android 10+</b><span>Sistem</span></div>
+        <div><b>eqsvsall</b><span>Pengembang</span></div>
+      </div>
+      <a class="btn" id="dl2" href="downloads/Irreplycs.apk" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
+        Unduh APK
+      </a>
+      <div class="tbl rv">
+        <div><span>Sistem</span><p>Android 10 atau yang lebih baru</p></div>
+        <div><span>Bahasa</span><p>Indonesia</p></div>
+        <div><span>Paket</span><p>com.vexlune.app</p></div>
+        <div><span>Ukuran</span><p id="st-size">sekitar 72 MB</p></div>
+      </div>
+      <p class="small">Unduh Irreplycs hanya dari halaman ini.</p>
     </div>
   </section>
 
-  <section id="cara">
+  <section class="faq" id="faq">
     <div class="wrap">
-      <h2 class="rv">Cara <span class="ul">pasang</span></h2>
-      <ol class="steps">
-        <li class="rv">Tekan tombol Unduh APK.</li>
-        <li class="rv">Buka file yang terunduh. Kalau diminta, izinkan pemasangan dari browser kamu.</li>
-        <li class="rv">Tekan Pasang, lalu buka Irreplycs.</li>
-      </ol>
-      <p class="note rv">Aplikasi ini diunduh langsung, bukan dari Play Store, jadi Android akan menampilkan peringatan sebelum memasang. Itu wajar untuk APK di luar toko aplikasi.</p>
+      <h2 class="rv">Pertanyaan yang <span class="ul">sering</span> muncul</h2>
+      <details class="rv"><summary>Kenapa instal pertama harus hapus versi lama?</summary><p>Aplikasi ini memakai kunci tanda tangan yang tetap. Kalau versi lama kamu ditandatangani dengan kunci yang berbeda, Android menolak menimpanya, jadi hapus dulu sekali saja. Setelah itu, update tinggal ditimpa tanpa menghapus data.</p></details>
+      <details class="rv"><summary>Bagaimana mengaktifkan lirik di layar kunci?</summary><p>Buka Pengaturan, pilih Layar kunci, tekan Aktifkan, lalu beri izin tampil di atas aplikasi lain. Pemutar muncul saat layar menyala dalam keadaan terkunci dan ada lagu yang sedang dimuat.</p></details>
+      <details class="rv"><summary>Dynamic Island tidak muncul, kenapa?</summary><p>Island butuh izin tampil di atas aplikasi lain. Aktifkan dari Pengaturan Irreplycs, lalu putar sebuah lagu.</p></details>
+      <details class="rv"><summary>Widget saya menampilkan error</summary><p>Hapus widget lama dari layar utama setelah memperbarui aplikasi, lalu tambahkan lagi dari daftar widget bernama Irreplycs 4x1, 2x2, atau 4x2.</p></details>
+      <details class="rv"><summary>Kenapa Android memberi peringatan saat memasang?</summary><p>Aplikasi ini diunduh langsung, bukan dari Play Store, jadi Android menampilkan peringatan sebelum memasang. Itu wajar untuk APK di luar toko aplikasi.</p></details>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <h2 class="rv">Siap <span class="ul">dengar?</span></h2>
-    <a class="btn" id="dl2" href="downloads/Irreplycs.apk" download>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
-      Unduh Irreplycs
-    </a>
-    <p class="dev">Developed by eqsvsall</p>
-  </div>
+  <div class="wrap"><span><b>Irreplycs</b>, dulu clysxall</span><span>Developed by eqsvsall</span></div>
 </footer>
 
 <script>
@@ -236,7 +280,11 @@ footer .btn:hover{box-shadow:9px 9px 0 var(--cream)}
   })},{threshold:.18});
   els.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+"ms";io.observe(e)});
   fetch("downloads/version.json").then(function(r){return r.ok?r.json():null}).then(function(d){
-    if(d) document.getElementById("dl-meta").textContent="Gratis, "+d.version+", "+Math.round(d.size/1048576)+" MB, Android 10 ke atas";
+    if(!d) return;
+    var mb=Math.round(d.size/1048576);
+    document.getElementById("dl-meta").textContent="Gratis, "+d.version+", "+mb+" MB, Android 10 ke atas";
+    document.getElementById("st-ver").textContent=d.version;
+    document.getElementById("st-size").textContent=mb+" MB";
   }).catch(function(){});
 })();
 </script>
