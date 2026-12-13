@@ -323,7 +323,7 @@ export default function Site() {
 
       <footer>
         <div className="wrap foot">
-          <p className="credit">beberapa aplikasi dan web ini terinspirasi dari auvalys, developer dapz.dev</p>
+          <p className="credit">beberapa aplikasi dan web ini terinspirasi from Auvalys dapz.dev</p>
           <p className="dev"><b>irreplycs</b>, dulu clysxall · developed by eqsvsall</p>
         </div>
       </footer>
