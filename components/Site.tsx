@@ -46,18 +46,11 @@ const marquee = ['lirik berjalan', 'lirik di layar kunci', 'poster lagu', 'hapus
 export default function Site() {
   const root = useRef<HTMLDivElement>(null);
   const [info, setInfo] = useState<Version | null>(null);
-  const [hasMusic, setHasMusic] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const audio = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     fetch('/downloads/version.json')
       .then((r) => (r.ok ? (r.json() as Promise<Version>) : null))
       .then((d) => d && setInfo(d))
-      .catch(() => undefined);
-    // the music button only appears when a track has been placed at /music/theme.mp3
-    fetch(MUSIC, { method: 'HEAD' })
-      .then((r) => setHasMusic(r.ok && (r.headers.get('content-type') || '').startsWith('audio')))
       .catch(() => undefined);
   }, []);
 
@@ -186,39 +179,22 @@ export default function Site() {
     };
   }, []);
 
-  const getAudio = () => {
-    if (!audio.current) {
-      audio.current = new Audio(MUSIC);
-      audio.current.loop = true;
-      audio.current.volume = 0.6;
-    }
-    return audio.current;
-  };
-
-  const toggleMusic = () => {
-    const a = getAudio();
-    if (a.paused) {
-      a.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
-    } else {
-      a.pause();
-      setPlaying(false);
-    }
-  };
-
   // browsers block sound until the visitor interacts, so the first tap or key press anywhere starts the music
   useEffect(() => {
-    if (!hasMusic) return;
-    const start = (e: Event) => {
-      if ((e.target as HTMLElement | null)?.closest?.('.music')) return;
-      getAudio().play().then(() => setPlaying(true)).catch(() => undefined);
+    const a = new Audio(MUSIC);
+    a.loop = true;
+    a.volume = 0.6;
+    const start = () => {
+      a.play().catch(() => undefined);
     };
     window.addEventListener('pointerdown', start, { once: true });
     window.addEventListener('keydown', start, { once: true });
     return () => {
       window.removeEventListener('pointerdown', start);
       window.removeEventListener('keydown', start);
+      a.pause();
     };
-  }, [hasMusic]);
+  }, []);
 
   const mb = info ? Math.round(info.size / 1048576) : 72;
   const ver = info ? info.version.replace(/^v/, '') : '4.20.1';
@@ -352,12 +328,6 @@ export default function Site() {
         </div>
       </footer>
 
-      {hasMusic && (
-        <button className={playing ? 'music on' : 'music'} onClick={toggleMusic} aria-pressed={playing}>
-          <span className="eq" aria-hidden="true"><i /><i /><i /></span>
-          {playing ? 'jeda musik' : 'putar musik'}
-        </button>
-      )}
     </div>
   );
 }
