@@ -102,7 +102,7 @@ footer .btn:hover{box-shadow:9px 9px 0 var(--paper)}
         <h1>Dengar lagu, <mark>lihat liriknya.</mark></h1>
         <p class="lead">Pemutar musik Android dengan lirik berjalan, termasuk di layar kunci.</p>
         <div class="cta">
-          <a class="btn" id="dl" href="https://github.com/eqsvsall/Irreplycs-web/releases/latest" rel="noopener">
+          <a class="btn" id="dl" href="downloads/Irreplycs.apk" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
             <span id="dl-text">Unduh APK</span>
           </a>
@@ -142,7 +142,7 @@ footer .btn:hover{box-shadow:9px 9px 0 var(--paper)}
 <footer>
   <div class="wrap">
     <h2>Siap dengar?</h2>
-    <a class="btn alt" id="dl2" href="https://github.com/eqsvsall/Irreplycs-web/releases/latest" rel="noopener">
+    <a class="btn alt" id="dl2" href="downloads/Irreplycs.apk" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
       Unduh Irreplycs
     </a>
@@ -151,17 +151,10 @@ footer .btn:hover{box-shadow:9px 9px 0 var(--paper)}
 </footer>
 
 <script>
-(function(){
-  var api="https://api.github.com/repos/eqsvsall/Irreplycs-web/releases/latest";
-  fetch(api,{headers:{Accept:"application/vnd.github+json"}}).then(function(r){return r.ok?r.json():null}).then(function(d){
-    if(!d||!d.assets) return;
-    var a=d.assets.find(function(x){return /\.apk$/i.test(x.name)});
-    if(!a) return;
-    ["dl","dl2"].forEach(function(id){var el=document.getElementById(id);if(el) el.href=a.browser_download_url});
-    var mb=Math.round(a.size/1048576);
-    document.getElementById("dl-meta").textContent=d.tag_name+" · "+mb+" MB · Android 10 ke atas";
-  }).catch(function(){});
-})();
+fetch("downloads/version.json").then(function(r){return r.ok?r.json():null}).then(function(d){
+  if(!d) return;
+  document.getElementById("dl-meta").textContent=d.version+" · "+Math.round(d.size/1048576)+" MB · Android 10 ke atas";
+}).catch(function(){});
 </script>
 </body>
 </html>
