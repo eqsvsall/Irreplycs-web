@@ -179,19 +179,20 @@ export default function Site() {
     };
   }, []);
 
-  // browsers block sound until the visitor interacts, so the first tap or key press anywhere starts the music
+  // browsers only allow sound after a real user gesture. on touch screens that is the end of a tap (pointerdown does not count),
+  // so listen for several gesture events and keep trying until playback actually starts
   useEffect(() => {
     const a = new Audio(MUSIC);
     a.loop = true;
     a.volume = 0.6;
-    const start = () => {
-      a.play().catch(() => undefined);
-    };
-    window.addEventListener('pointerdown', start, { once: true });
-    window.addEventListener('keydown', start, { once: true });
+    const events = ['pointerup', 'touchend', 'click', 'keydown'] as const;
+    const stop = () => events.forEach((e) => window.removeEventListener(e, start));
+    function start() {
+      a.play().then(stop).catch(() => undefined);
+    }
+    events.forEach((e) => window.addEventListener(e, start));
     return () => {
-      window.removeEventListener('pointerdown', start);
-      window.removeEventListener('keydown', start);
+      stop();
       a.pause();
     };
   }, []);
