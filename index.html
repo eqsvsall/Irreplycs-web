@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --cream:#f3ebdd; --cream-2:#eadfcb; --ink:#141210; --ink-2:#2a2622;
@@ -70,6 +70,17 @@ h1{font-size:clamp(2.7rem,8vw,5.6rem);line-height:1.02;margin:0 0 22px;font-weig
 @keyframes popstar{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes grow{from{width:0}to{width:58%}}
+
+
+/* hero in the Clysxall page style */
+.hero .label{display:block;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.84rem;letter-spacing:.06em;color:var(--burnt);margin-bottom:24px}
+.hero h1{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-weight:800;letter-spacing:-.035em;line-height:.98}
+.hero .lead{font-size:clamp(1.1rem,2.2vw,1.35rem);color:#5b5650;max-width:36rem;line-height:1.55}
+.hero .lead b{color:var(--ink);font-weight:700}
+.btn.pill{border-radius:999px;padding:18px 32px;gap:14px;font-size:1.2rem}
+.btn.pill .dot{width:14px;height:14px;border-radius:50%;background:var(--cream);flex:none}
+.hero .meta.mono{margin:22px 0 0;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.8rem;letter-spacing:.12em;line-height:1.9;color:#5b5650;max-width:34rem}
+.hero .was{margin:26px 0 0}
 
 /* marquee */
 .marquee{background:var(--ink);color:var(--cream);border-block:var(--line) solid var(--ink);overflow:hidden;transform:rotate(-1.2deg);margin:0 -2vw}
@@ -183,16 +194,17 @@ footer{padding:26px 0}
   <div class="hero">
     <div class="wrap">
       <div>
-        <p class="was">Dulu <span class="strike">clysxall</span>, sekarang Irreplycs</p>
-        <h1>Musik yang <span class="ul">liriknya</span> ikut bernyanyi.</h1>
-        <p class="lead">Pemutar musik Android dengan lirik berjalan, juga di layar kunci.</p>
+        <span class="label">IRREPLYCS &nbsp;·&nbsp; APLIKASI MUSIK UNTUK ANDROID</span>
+        <h1>Putar lagunya. <span class="ul">Lirik</span> ikut jalan.</h1>
+        <p class="lead">Irreplycs adalah pemutar musik Android dengan <b>lirik tersinkron</b> di layar kunci, Dynamic Island yang bisa diketuk, widget layar utama, pembuat poster lagu, dan streak harian yang menjaga kebiasaan dengarmu.</p>
         <div class="cta">
-          <a class="btn" id="dl" href="downloads/Irreplycs.apk" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
-            Unduh APK
+          <a class="btn pill" id="dl" href="downloads/Irreplycs.apk" download>
+            <span class="dot"></span>Unduh untuk Android
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6"/></svg>
           </a>
-          <p class="meta" id="dl-meta">Gratis, Android 10 ke atas</p>
         </div>
+        <p class="meta mono" id="dl-meta">VERSI 4.20.1 · ANDROID 10+ · DIKEMBANGKAN OLEH EQSVSALL</p>
+        <p class="was">Dulu <span class="strike">clysxall</span>, sekarang Irreplycs</p>
       </div>
       <div class="stage" role="img" aria-label="Logo Irreplycs: huruf P dengan bintang di ujungnya, tergambar bertahap">
         <div class="logo" aria-hidden="true">
@@ -282,7 +294,7 @@ footer{padding:26px 0}
   fetch("downloads/version.json").then(function(r){return r.ok?r.json():null}).then(function(d){
     if(!d) return;
     var mb=Math.round(d.size/1048576);
-    document.getElementById("dl-meta").textContent="Gratis, "+d.version+", "+mb+" MB, Android 10 ke atas";
+    document.getElementById("dl-meta").textContent=("VERSI "+d.version.replace(/^v/,"")+" · "+mb+" MB · ANDROID 10+ · DIKEMBANGKAN OLEH EQSVSALL");
     document.getElementById("st-ver").textContent=d.version;
     document.getElementById("st-size").textContent=mb+" MB";
   }).catch(function(){});
