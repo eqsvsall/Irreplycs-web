@@ -186,19 +186,39 @@ export default function Site() {
     };
   }, []);
 
-  const toggleMusic = () => {
+  const getAudio = () => {
     if (!audio.current) {
       audio.current = new Audio(MUSIC);
       audio.current.loop = true;
       audio.current.volume = 0.6;
     }
-    if (audio.current.paused) {
-      audio.current.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+    return audio.current;
+  };
+
+  const toggleMusic = () => {
+    const a = getAudio();
+    if (a.paused) {
+      a.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
     } else {
-      audio.current.pause();
+      a.pause();
       setPlaying(false);
     }
   };
+
+  // browsers block sound until the visitor interacts, so the first tap or key press anywhere starts the music
+  useEffect(() => {
+    if (!hasMusic) return;
+    const start = (e: Event) => {
+      if ((e.target as HTMLElement | null)?.closest?.('.music')) return;
+      getAudio().play().then(() => setPlaying(true)).catch(() => undefined);
+    };
+    window.addEventListener('pointerdown', start, { once: true });
+    window.addEventListener('keydown', start, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', start);
+      window.removeEventListener('keydown', start);
+    };
+  }, [hasMusic]);
 
   const mb = info ? Math.round(info.size / 1048576) : 72;
   const ver = info ? info.version.replace(/^v/, '') : '4.20.1';
