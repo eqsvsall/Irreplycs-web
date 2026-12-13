@@ -268,7 +268,7 @@ export default function Site() {
               <span className="line">dulu <span className="old">clysxall<i className="sl big-strike" /></span>.</span>
               <span className="line">sekarang <span className="new">irreplycs<i className="nl" /></span>.</span>
             </p>
-            <p className="sub reveal">aplikasi yang sama, nama baru. yang lama tinggal dicoret.</p>
+            <p className="sub reveal">aplikasi yang sama, nama baru and tambahan beberapa fitur</p>
           </div>
         </section>
 
@@ -302,7 +302,7 @@ export default function Site() {
             <div className="tbl">
               <div className="reveal"><span>sistem</span><p>android 10 atau yang lebih baru</p></div>
               <div className="reveal"><span>bahasa</span><p>indonesia</p></div>
-              <div className="reveal"><span>paket</span><p>com.vexlune.app</p></div>
+              <div className="reveal"><span>paket</span><p>com.irreplycs.app</p></div>
               <div className="reveal"><span>ukuran</span><p>{mb} mb</p></div>
             </div>
             <p className="small reveal">unduh irreplycs hanya dari halaman ini.</p>
